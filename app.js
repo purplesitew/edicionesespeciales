@@ -606,6 +606,32 @@ todosLosDisenos.forEach((archivo) => {
 
     imagen.addEventListener("click", () => {
 
+        
+        // ==========================================
+        // CERRAR EDITORES ANTERIORES
+        // AL SELECCIONAR OTRA EDICIÓN
+        // ==========================================
+
+        const editoresArmy = [
+            "editor-instaarmybank",
+            "editor-instaarmybankplatinum",
+            "editor-instaarmybienestar",
+            "editor-certificado-bautismo",
+            "editor-diploma-instaarmy",
+            "editor-etiqueta-cola",
+            "editor-instaarmy2026"
+        ];
+
+        editoresArmy.forEach((idEditor) => {
+
+            const editor = document.getElementById(idEditor);
+
+            if (editor) {
+                editor.classList.add("oculta");
+            }
+
+        });
+
         disenoSeleccionado = archivo;
 
         
