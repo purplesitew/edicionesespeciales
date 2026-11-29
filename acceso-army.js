@@ -10,6 +10,13 @@ import { initializeApp } from
 import { getFirestore } from
     "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
 
+import {
+    getAuth,
+    signInAnonymously,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+
+
 // Base de datos existente de la Ruleta
 const firebaseConfig = {
     apiKey: "AIzaSyDyDugE_7ox6iuMuzXB77fNlnUyw0eNTEY",
@@ -28,5 +35,27 @@ const appRuletaArmy = initializeApp(
 );
 
 const dbRuletaArmy = getFirestore(appRuletaArmy);
+
+const authRuletaArmy = getAuth(appRuletaArmy);
+
+onAuthStateChanged(authRuletaArmy, async (usuario) => {
+
+    if (usuario) {
+        console.log("💜 Conexión anónima establecida.");
+        return;
+    }
+
+    try {
+        await signInAnonymously(authRuletaArmy);
+        console.log("💜 Acceso anónimo iniciado.");
+    } catch (error) {
+        console.error(
+            "No se pudo iniciar la conexión anónima:",
+            error
+        );
+    }
+
+});
+
 
 console.log("💜 Conexión Firebase de Ruleta preparada");
