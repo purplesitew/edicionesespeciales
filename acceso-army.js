@@ -185,3 +185,22 @@ if (formAccesoArmy) {
 
 }
 
+
+ // ==========================================
+ // BOTÓN JUGAR A LA RULETA
+ // ACCESO DESDE EDICIONES ESPECIALES
+ // ==========================================
+
+const btnIrRuletaArmy =
+    document.getElementById("btnIrRuletaArmy");
+
+if (btnIrRuletaArmy) {
+
+    btnIrRuletaArmy.addEventListener("click", () => {
+
+        window.location.href =
+            "https://purplesitew.github.io/ruletainstaarmy/";
+
+    });
+
+}
