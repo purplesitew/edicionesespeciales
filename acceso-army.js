@@ -59,3 +59,129 @@ onAuthStateChanged(authRuletaArmy, async (usuario) => {
 
 
 console.log("💜 Conexión Firebase de Ruleta preparada");
+
+
+ // ==========================================
+ // VERIFICAR ACCESO ARMY CON CLOUDFLARE
+ // MODO PRUEBA - SIN BLOQUEAR EL CATÁLOGO
+ // ==========================================
+
+const modalAccesoArmy =
+    document.getElementById("modalAccesoArmy");
+
+const formAccesoArmy =
+    document.getElementById("formAccesoArmy");
+
+const mensajeAccesoArmy =
+    document.getElementById("mensajeAccesoArmy");
+
+const avisoRuletaArmy =
+    document.getElementById("avisoRuletaArmy");
+
+const btnVerificarArmy =
+    document.getElementById("btnVerificarArmy");
+
+const URL_VERIFICACION_ARMY =
+    "https://acceso-ediciones-army.armyinsta80.workers.dev";
+
+// Mostrar el formulario solamente en modo prueba.
+const pruebaAccesoArmy =
+    new URLSearchParams(window.location.search)
+        .get("pruebaAcceso") === "1";
+
+if (pruebaAccesoArmy && modalAccesoArmy) {
+
+    setTimeout(() => {
+        modalAccesoArmy.classList.remove("oculta");
+    }, 6000);
+
+}
+
+if (formAccesoArmy) {
+
+    formAccesoArmy.addEventListener(
+        "submit",
+        async (evento) => {
+
+            evento.preventDefault();
+
+            const nombre = document
+                .getElementById("nombreAccesoArmy")
+                .value.trim();
+
+            const codigo = document
+                .getElementById("codigoAccesoArmy")
+                .value.trim()
+                .toUpperCase()
+                .replace(/\s+/g, "");
+
+            avisoRuletaArmy.classList.add("oculta");
+
+            mensajeAccesoArmy.textContent =
+                "💜 Verificando tu credencial...";
+
+            btnVerificarArmy.disabled = true;
+
+            try {
+
+                const respuesta = await fetch(
+                    URL_VERIFICACION_ARMY,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            nombre: nombre,
+                            codigo: codigo
+                        })
+                    }
+                );
+
+                const datos = await respuesta.json();
+
+                if (!respuesta.ok) {
+                    throw new Error(
+                        "No se pudo completar la verificación."
+                    );
+                }
+
+                if (datos.autorizado === true) {
+
+                    mensajeAccesoArmy.textContent =
+                        "✅ ¡Acceso autorizado, ARMY!";
+
+                    setTimeout(() => {
+                        modalAccesoArmy.classList.add("oculta");
+                    }, 1000);
+
+                } else {
+
+                    mensajeAccesoArmy.textContent =
+                        "💜 No encontramos una participación completada con esos datos.";
+
+                    avisoRuletaArmy.classList.remove("oculta");
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Error al verificar ARMY:",
+                    error
+                );
+
+                mensajeAccesoArmy.textContent =
+                    "❌ No pudimos conectar con Firebase. Inténtalo nuevamente.";
+
+            } finally {
+
+                btnVerificarArmy.disabled = false;
+
+            }
+
+        }
+    );
+
+}
+
