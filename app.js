@@ -1,26 +1,24 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    // ==========================================
-    // PANTALLA DE INICIO - 5 SEGUNDOS
-    // ==========================================
+ 
+const pantallaInicio = document.getElementById("pantalla-inicio");
+const aplicacion = document.getElementById("aplicacion");
 
-    const pantallaInicio = document.getElementById("pantalla-inicio");
-    const aplicacion = document.getElementById("aplicacion");
+// ==========================================
+// PANTALLA DE INICIO - 5 SEGUNDOS
+// ==========================================
 
-    setTimeout(() => {
+setTimeout(() => {
+    pantallaInicio.style.display = "none";
+    aplicacion.classList.remove("oculta");
+}, 5000);
 
-        pantallaInicio.style.display = "none";
-        aplicacion.classList.remove("oculta");
+// ==========================================
+// GALERÍA DE DISEÑOS
+// ==========================================
 
-    }, 5000);
+const listaDisenos = document.getElementById("lista-disenos");
 
-
-    // ==========================================
-    // GALERÍA DE DISEÑOS
-    // ==========================================
-
-    const listaDisenos = document.getElementById("lista-disenos");
-    
  // ==========================================
  // BANNER ANIMADO DE REDES SOCIALES
  // EDICIONES ESPECIALES
