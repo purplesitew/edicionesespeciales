@@ -2067,3 +2067,86 @@ body {
 #btnIrRuletaArmy {
     margin-top: 10px;
 }
+/* ==========================================
+   MODAL EDICIÓN ESPECIAL JIN
+========================================== */
+
+.modal-jin-especial {
+    position: fixed;
+    inset: 0;
+    z-index: 30000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.60);
+    padding: 20px;
+}
+
+.modal-jin-especial.oculta {
+    display: none;
+}
+
+.modal-jin-contenido {
+    position: relative;
+
+    width: min(92vw, 520px);
+    max-height: 90vh;
+    overflow-y: auto;
+
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 18px 18px 22px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+
+    text-align: center;
+}
+
+.modal-jin-contenido img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    margin: 0 auto 16px;
+}
+
+.mensaje-jin-especial {
+    margin: 0 0 18px;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    color: #7a0f6f;
+    font-weight: bold;
+}
+
+.btn-personalizar-jin {
+    display: inline-block;
+    width: 100%;
+    max-width: 280px;
+
+    border: none;
+    border-radius: 14px;
+    padding: 14px 18px;
+
+    background: linear-gradient(135deg, #ff4fc3, #a93cff);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-cerrar-jin {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    width: 38px;
+    height: 38px;
+
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.10);
+    color: #333333;
+    font-size: 20px;
+    cursor: pointer;
+}
