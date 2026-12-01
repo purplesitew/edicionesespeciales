@@ -84,16 +84,26 @@ const btnVerificarArmy =
 const URL_VERIFICACION_ARMY =
     "https://acceso-ediciones-army.armyinsta80.workers.dev";
 
-// Mostrar el formulario solamente en modo prueba.
-const pruebaAccesoArmy =
-    new URLSearchParams(window.location.search)
-        .get("pruebaAcceso") === "1";
 
-if (pruebaAccesoArmy && modalAccesoArmy) {
+ // ==========================================
+ // ACCESO ARMY OBLIGATORIO
+ // EDICIONES ESPECIALES
+ // ==========================================
 
-    setTimeout(() => {
-        modalAccesoArmy.classList.remove("oculta");
-    }, 6000);
+if (modalAccesoArmy) {
+
+    // Mantener el formulario de identificación
+    // visible mientras se verifica el acceso.
+    modalAccesoArmy.classList.remove("oculta");
+
+    // Impedir utilizar el catálogo hasta
+    // que Cloudflare autorice la entrada.
+    const aplicacionArmy =
+        document.getElementById("aplicacion");
+
+    if (aplicacionArmy) {
+        aplicacionArmy.inert = true;
+    }
 
 }
 
@@ -151,9 +161,20 @@ if (formAccesoArmy) {
                     mensajeAccesoArmy.textContent =
                         "✅ ¡Acceso autorizado, ARMY!";
 
-                    setTimeout(() => {
-                        modalAccesoArmy.classList.add("oculta");
-                    }, 1000);
+                    
+setTimeout(() => {
+
+    modalAccesoArmy.classList.add("oculta");
+
+    const aplicacionArmy =
+        document.getElementById("aplicacion");
+
+    if (aplicacionArmy) {
+        aplicacionArmy.inert = false;
+    }
+
+}, 1000);
+
 
                 } else {
 
