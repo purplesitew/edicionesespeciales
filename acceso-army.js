@@ -177,15 +177,43 @@ if (formAccesoArmy) {
                         "✅ ¡Acceso autorizado, ARMY!";
 
                     
+// ==========================================
+// ACCESO AUTORIZADO Y EDICIÓN ESPECIAL JIN
+// ==========================================
+
 setTimeout(() => {
 
+    // Cerrar el formulario de acceso
     modalAccesoArmy.classList.add("oculta");
 
+    // Desbloquear el catálogo
     const aplicacionArmy =
         document.getElementById("aplicacion");
 
     if (aplicacionArmy) {
         aplicacionArmy.inert = false;
+    }
+
+    // Mostrar la edición especial de Jin
+    if (modalJinEspecial) {
+
+        modalJinEspecial.classList.remove("oculta");
+
+        modalJinEspecial.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+
+        console.log(
+            "💜 Edición especial de Jin mostrada"
+        );
+
+    } else {
+
+        console.error(
+            "No se encontró modalJinEspecial"
+        );
+
     }
 
 }, 1000);
