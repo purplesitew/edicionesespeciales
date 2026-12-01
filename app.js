@@ -4749,37 +4749,38 @@ async function generarEdicionHPDJin() {
         // ==================================
         // TEXTO PERSONALIZADO
         // ==================================
+function dibujarTextoJin(texto, x, y, maximo) {
 
-        function dibujarTextoJin(texto, x, y, maximo) {
+    let tamano = ancho * 0.105;
 
-            let tamano = ancho * 0.115;
+    ctx.save();
 
-            ctx.save();
+    // Ahora inicia desde la izquierda
+    ctx.textAlign = "left";
 
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.lineJoin = "round";
+    // Para que parezca apoyado sobre la línea rosa
+    ctx.textBaseline = "bottom";
 
-            ctx.font = `${tamano}px "CocaColaII"`;
+    ctx.lineJoin = "round";
+    ctx.font = `${tamano}px "CocaColaII"`;
 
-            while (
-                ctx.measureText(texto).width > maximo &&
-                tamano > 20
-            ) {
-                tamano -= 2;
-                ctx.font = `${tamano}px "CocaColaII"`;
-            }
+    while (
+        ctx.measureText(texto).width > maximo &&
+        tamano > 18
+    ) {
+        tamano -= 2;
+        ctx.font = `${tamano}px "CocaColaII"`;
+    }
 
-            ctx.fillStyle = "#ffffff";
-            ctx.strokeStyle = "#ee45b3";
-            ctx.lineWidth = Math.max(3, tamano * 0.07);
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "#ee45b3";
+    ctx.lineWidth = Math.max(3, tamano * 0.07);
 
-            ctx.strokeText(texto, x, y, maximo);
-            ctx.fillText(texto, x, y, maximo);
+    ctx.strokeText(texto, x, y, maximo);
+    ctx.fillText(texto, x, y, maximo);
 
-            ctx.restore();
-        }
-
+    ctx.restore();
+}
        
         // ==========================================
         // CUMPLEAÑOS DE JIN 2026
@@ -4792,19 +4793,30 @@ async function generarEdicionHPDJin() {
         // Ancho máximo para evitar salir de las líneas
         const anchoTextoJin = ancho * 0.49;
 
-        // NOMBRE - primera línea rosa
+             // ==========================================
+        // CUMPLEAÑOS DE JIN 2026
+        // TEXTO ALINEADO DESDE LA IZQUIERDA
+        // ==========================================
+
+        // Inicio desde la orilla izquierda de la línea rosa
+        const inicioTextoJin = ancho * 0.12;
+
+        // Ancho útil de la línea para nombres largos
+        const anchoTextoJin = ancho * 0.58;
+
+        // NOMBRE - apoyado sobre la primera línea rosa
         dibujarTextoJin(
             nombre,
-            centroTextoJin,
-            alto * 0.67,
+            inicioTextoJin,
+            alto * 0.71,
             anchoTextoJin
         );
 
-        // PAÍS - segunda línea rosa
+        // PAÍS - apoyado sobre la segunda línea rosa
         dibujarTextoJin(
             pais,
-            centroTextoJin,
-            alto * 0.81,
+            inicioTextoJin,
+            alto * 0.855,
             anchoTextoJin
         );
 
