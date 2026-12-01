@@ -4685,6 +4685,142 @@ if (btnCerrarHPDJin) {
 }
 
     
+ // ==========================================
+ // GENERAR EDICIÓN CUMPLEAÑOS DE JIN 2026
+ // ==========================================
+
+const btnGenerarHPDJin =
+    document.getElementById("btnGenerarHPDJin");
+
+const btnDescargarHPDJin =
+    document.getElementById("btnDescargarHPDJin");
+
+const canvasHPDJin =
+    document.getElementById("canvasHPDJin");
+
+let edicionJinGenerada = false;
+
+async function generarEdicionHPDJin() {
+
+    const nombre = document.getElementById(
+        "nombreHPDJin"
+    ).value.trim();
+
+    const pais = document.getElementById(
+        "paisHPDJin"
+    ).value.trim();
+
+    if (!nombre || !pais) {
+        alert("💜 Escribe tu nombre y país.");
+        return;
+    }
+
+    try {
+
+        // Cargar fuente Coca Cola existente
+        await cargarFuenteEtiquetaCola();
+
+        const plantilla = new Image();
+        plantilla.src = "./HPDJIN2026PLANTILLA.jpg";
+
+        await plantilla.decode();
+
+        canvasHPDJin.width = plantilla.naturalWidth;
+        canvasHPDJin.height = plantilla.naturalHeight;
+
+        const ctx = canvasHPDJin.getContext("2d");
+
+        ctx.clearRect(
+            0, 0,
+            canvasHPDJin.width,
+            canvasHPDJin.height
+        );
+
+        ctx.drawImage(
+            plantilla,
+            0, 0,
+            canvasHPDJin.width,
+            canvasHPDJin.height
+        );
+
+        const ancho = canvasHPDJin.width;
+        const alto = canvasHPDJin.height;
+
+        // ==================================
+        // TEXTO PERSONALIZADO
+        // ==================================
+
+        function dibujarTextoJin(texto, x, y, maximo) {
+
+            let tamano = ancho * 0.115;
+
+            ctx.save();
+
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.lineJoin = "round";
+
+            ctx.font = `${tamano}px "CocaColaII"`;
+
+            while (
+                ctx.measureText(texto).width > maximo &&
+                tamano > 20
+            ) {
+                tamano -= 2;
+                ctx.font = `${tamano}px "CocaColaII"`;
+            }
+
+            ctx.fillStyle = "#ffffff";
+            ctx.strokeStyle = "#ee45b3";
+            ctx.lineWidth = Math.max(3, tamano * 0.07);
+
+            ctx.strokeText(texto, x, y, maximo);
+            ctx.fillText(texto, x, y, maximo);
+
+            ctx.restore();
+        }
+
+        // NOMBRE: donde aparece Laura
+        dibujarTextoJin(
+            nombre,
+            ancho * 0.29,
+            alto * 0.62,
+            ancho * 0.42
+        );
+
+        // PAÍS: donde aparece Brasil
+        dibujarTextoJin(
+            pais,
+            ancho * 0.29,
+            alto * 0.76,
+            ancho * 0.42
+        );
+
+        edicionJinGenerada = true;
+
+        btnDescargarHPDJin.style.display = "inline-block";
+
+    } catch (error) {
+
+        console.error(
+            "Error generando cumpleaños de Jin:",
+            error
+        );
+
+        alert(
+            "No se pudo generar la edición de Jin. " +
+            "Revisa la plantilla y la fuente."
+        );
+    }
+}
+
+if (btnGenerarHPDJin) {
+    btnGenerarHPDJin.addEventListener(
+        "click",
+        generarEdicionHPDJin
+    );
+}
+
 
     // ==========================================
     // REGISTRAR SERVICE WORKER
