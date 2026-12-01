@@ -4780,20 +4780,32 @@ async function generarEdicionHPDJin() {
             ctx.restore();
         }
 
-        // NOMBRE: donde aparece Laura
+       
+        // ==========================================
+        // CUMPLEAÑOS DE JIN 2026
+        // NOMBRE Y PAÍS ALINEADOS
+        // ==========================================
+
+        // Ambos textos comparten el mismo centro
+        const centroTextoJin = ancho * 0.34;
+
+        // Ancho máximo para evitar salir de las líneas
+        const anchoTextoJin = ancho * 0.49;
+
+        // NOMBRE - primera línea rosa
         dibujarTextoJin(
             nombre,
-            ancho * 0.29,
-            alto * 0.62,
-            ancho * 0.42
+            centroTextoJin,
+            alto * 0.67,
+            anchoTextoJin
         );
 
-        // PAÍS: donde aparece Brasil
+        // PAÍS - segunda línea rosa
         dibujarTextoJin(
             pais,
-            ancho * 0.29,
-            alto * 0.76,
-            ancho * 0.42
+            centroTextoJin,
+            alto * 0.81,
+            anchoTextoJin
         );
 
         edicionJinGenerada = true;
