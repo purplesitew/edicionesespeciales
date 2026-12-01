@@ -4589,6 +4589,101 @@ IDS_BOTONES_BTS_ARMY.forEach((idBoton, indice) => {
 
 
 
+ // ==========================================
+ // ABRIR EDITOR CUMPLEAÑOS DE JIN 2026
+ // ==========================================
+
+document.addEventListener(
+    "abrirEdicionJinEspecial",
+    () => {
+
+        const editorJin = document.getElementById(
+            "editor-hpdjin2026"
+        );
+
+        const menuDisenos = document.getElementById(
+            "menu-disenos"
+        );
+
+        const vistaPreviaJin = document.getElementById(
+            "vista-previa"
+        );
+
+        if (!editorJin) {
+            console.error("No se encontró el editor de Jin.");
+            return;
+        }
+
+        // Ocultar galería y vistas previas
+        if (menuDisenos) {
+            menuDisenos.classList.add("oculta");
+        }
+
+        if (vistaPreviaJin) {
+            vistaPreviaJin.classList.add("oculta");
+        }
+
+        // Limpiar datos anteriores
+        document.getElementById("nombreHPDJin").value = "";
+        document.getElementById("paisHPDJin").value = "";
+
+        document.getElementById(
+            "btnDescargarHPDJin"
+        ).style.display = "none";
+
+        const canvasJin = document.getElementById(
+            "canvasHPDJin"
+        );
+
+        const ctx = canvasJin.getContext("2d");
+
+        ctx.clearRect(
+            0, 0,
+            canvasJin.width,
+            canvasJin.height
+        );
+
+        // Abrir editor
+        editorJin.classList.remove("oculta");
+
+        editorJin.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }
+);
+
+
+// ==========================================
+// CERRAR EDITOR CUMPLEAÑOS DE JIN
+// ==========================================
+
+const btnCerrarHPDJin = document.getElementById(
+    "btnCerrarHPDJin"
+);
+
+if (btnCerrarHPDJin) {
+
+    btnCerrarHPDJin.addEventListener("click", () => {
+
+        document.getElementById(
+            "editor-hpdjin2026"
+        ).classList.add("oculta");
+
+        document.getElementById(
+            "menu-disenos"
+        ).classList.remove("oculta");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+}
+
     
 
     // ==========================================
