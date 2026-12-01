@@ -4782,17 +4782,7 @@ function dibujarTextoJin(texto, x, y, maximo) {
     ctx.restore();
 }
        
-        // ==========================================
-        // CUMPLEAÑOS DE JIN 2026
-        // NOMBRE Y PAÍS ALINEADOS
-        // ==========================================
-
-        // Ambos textos comparten el mismo centro
-        const centroTextoJin = ancho * 0.34;
-
-        // Ancho máximo para evitar salir de las líneas
-        const anchoTextoJin = ancho * 0.49;
-
+      
              // ==========================================
         // CUMPLEAÑOS DE JIN 2026
         // TEXTO ALINEADO DESDE LA IZQUIERDA
