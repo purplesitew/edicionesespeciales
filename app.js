@@ -2556,8 +2556,30 @@ btnCompartirTikTok.addEventListener("click", () => {
             files: [archivoTikTokPreparado]
         });
 
-    // Iniciar descarga de la imagen original
-    descargarCalendarioSeleccionado();
+    // ==========================================
+    // DESCARGAR JIN SIN SEGUNDA OPORTUNIDAD
+    // CONSERVAR LAS DEMÁS EDICIONES
+    // ==========================================
+
+    if (esEdicionCumpleJin) {
+
+        const enlaceJin = document.createElement("a");
+
+        enlaceJin.href = calendarioURL;
+        enlaceJin.download =
+            "HPDJIN2026-PERSONALIZADA.jpg";
+
+        document.body.appendChild(enlaceJin);
+        enlaceJin.click();
+        enlaceJin.remove();
+
+    } else {
+
+        // Las demás ediciones siguen funcionando igual
+        descargarCalendarioSeleccionado();
+
+    }
+
 
     if (!puedeCompartir) {
 
