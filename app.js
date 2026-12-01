@@ -2516,12 +2516,20 @@ btnCompartirTikTok.addEventListener("click", () => {
     if (!calendarioArchivo) return;
 
     
+   
     // ==========================================
-    // SEGUNDA OPORTUNIDAD
-    // PROTEGER COMPARTIR EN TIKTOK
+    // EXCEPCIÓN CUMPLEAÑOS DE JIN 2026
+    // SIN ALTERAR LAS DEMÁS EDICIONES
     // ==========================================
 
-    if (!puedeCrearEdicionArmy()) {
+    const esEdicionCumpleJin =
+        calendarioArchivo.name ===
+        "HPDJIN2026-PERSONALIZADA.jpg";
+
+    if (
+        !esEdicionCumpleJin &&
+        !puedeCrearEdicionArmy()
+    ) {
 
         alert(
             "💜 Ya utilizaste tu oportunidad.\n\n" +
