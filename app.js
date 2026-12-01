@@ -4794,21 +4794,19 @@ function dibujarTextoJin(texto, x, y, maximo) {
         // Ancho útil de la línea para nombres largos
         const anchoTextoJin = ancho * 0.58;
 
-        // NOMBRE - apoyado sobre la primera línea rosa
-        dibujarTextoJin(
-            nombre,
-            inicioTextoJin,
-            alto * 0.71,
-            anchoTextoJin
-        );
+      dibujarTextoJin(
+    nombre,
+    inicioTextoJin,
+    alto * 0.695,
+    anchoTextoJin
+);
 
-        // PAÍS - apoyado sobre la segunda línea rosa
-        dibujarTextoJin(
-            pais,
-            inicioTextoJin,
-            alto * 0.855,
-            anchoTextoJin
-        );
+dibujarTextoJin(
+    pais,
+    inicioTextoJin,
+    alto * 0.84,
+    anchoTextoJin
+);
 
         edicionJinGenerada = true;
 
