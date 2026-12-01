@@ -92,9 +92,13 @@ const URL_VERIFICACION_ARMY =
 
 if (modalAccesoArmy) {
 
-    // Mantener el formulario de identificación
-    // visible mientras se verifica el acceso.
-    modalAccesoArmy.classList.remove("oculta");
+    // Mostrar el formulario después de
+    // los 5 segundos de bienvenida.
+    setTimeout(() => {
+
+        modalAccesoArmy.classList.remove("oculta");
+
+    }, 5000);
 
     // Impedir utilizar el catálogo hasta
     // que Cloudflare autorice la entrada.
