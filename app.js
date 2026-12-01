@@ -2820,7 +2820,7 @@ async function generarInstaArmyBank() {
 // FUNCIONA CON TODAS LAS EDICIONES
 // ==========================================
 
-async function crearImagenTikTokEdicion(imagenOriginal) {
+async function crearImagenTikTokEdicion(imagenOriginal, esJin = false) {
 
     const imagen = new Image();
 
@@ -2845,15 +2845,30 @@ async function crearImagenTikTokEdicion(imagenOriginal) {
     // Dibujar la edición original
     ctx.drawImage(imagen, 0, 0, ancho, alto);
 
-    // Franja morada semitransparente
-    const altoFranja = alto * 0.34;
-    const inicioFranja = (alto - altoFranja) / 2;
+   // ==========================================
+// FRANJA TIKTOK - CUMPLEAÑOS DE JIN
+// ==========================================
+
+// Jin lleva una franja más pequeña y abajo.
+// Las demás ediciones permanecen iguales.
+
+const altoFranja = esJin
+    ? alto * 0.20
+    : alto * 0.34;
+
+const inicioFranja = esJin
+    ? alto * 0.78
+    : (alto - altoFranja) / 2;
 
     ctx.fillStyle = "rgba(55, 10, 80, 0.78)";
     ctx.fillRect(0, inicioFranja, ancho, altoFranja);
 
-    // Mensaje que aparecerá en TikTok
-    const lineas = [
+   const lineas = esJin
+    ? [
+        "Pide grat!s tu",
+        "felicitación para Jin"
+    ]
+    : [
         "QUÉ FÁCIL TENER",
         "LAS EDICIONES",
         "ESPECIALES 💜"
@@ -2890,12 +2905,14 @@ async function crearImagenTikTokEdicion(imagenOriginal) {
     ctx.lineWidth = Math.max(3, tamano * 0.10);
 
     const separacion = tamano * 1.4;
-    const centroY = alto / 2;
+    const centroY = esJin
+    ? alto * 0.88
+    : alto / 2;
 
     lineas.forEach((linea, indice) => {
 
         const y = centroY +
-            (indice - 1) * separacion;
+    (indice - (lineas.length - 1) / 2) * separacion;
 
         ctx.strokeText(linea, ancho / 2, y);
         ctx.fillText(linea, ancho / 2, y);
@@ -4895,11 +4912,10 @@ async function descargarEdicionHPDJin() {
             "HPDJIN2026-PERSONALIZADA.jpg",
             { type: "image/jpeg" }
         );
-
-        // Crear imagen especial para TikTok
-        const imagenTikTok = await crearImagenTikTokEdicion(
-            imagenOriginal
-        );
+const imagenTikTok = await crearImagenTikTokEdicion(
+    imagenOriginal,
+    true
+);
 
         const respuestaTikTok = await fetch(imagenTikTok);
         const blobTikTok = await respuestaTikTok.blob();
