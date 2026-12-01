@@ -65,6 +65,17 @@ console.log("💜 Conexión Firebase de Ruleta preparada");
  // VERIFICAR ACCESO ARMY CON CLOUDFLARE
  // MODO PRUEBA - SIN BLOQUEAR EL CATÁLOGO
  // ==========================================
+const modalJinEspecial =
+    document.getElementById("modalJinEspecial");
+
+const btnPersonalizarJinEspecial =
+    document.getElementById("btnPersonalizarJinEspecial");
+
+const cerrarModalJinEspecial =
+    document.getElementById("cerrarModalJinEspecial");
+
+const SMARTLINK_JIN_ESPECIAL =
+    "https://arwf.org/4/48f699d1ce8fdb028c5da863cb56ff61";
 
 const modalAccesoArmy =
     document.getElementById("modalAccesoArmy");
@@ -179,7 +190,6 @@ setTimeout(() => {
 
 }, 1000);
 
-
                 } else {
 
                     mensajeAccesoArmy.textContent =
@@ -228,4 +238,50 @@ if (btnIrRuletaArmy) {
 
     });
 
+}
+// ==========================================
+// EDICIÓN ESPECIAL CUMPLEAÑOS DE JIN
+// ==========================================
+
+let primerClickJinEspecial = false;
+
+if (btnPersonalizarJinEspecial) {
+    btnPersonalizarJinEspecial.addEventListener("click", () => {
+
+        if (!primerClickJinEspecial) {
+
+            window.open(
+                SMARTLINK_JIN_ESPECIAL,
+                "_blank",
+                "noopener,noreferrer"
+            );
+
+            primerClickJinEspecial = true;
+            btnPersonalizarJinEspecial.textContent =
+                "CONTINUAR PERSONALIZACIÓN";
+
+            return;
+        }
+
+        if (modalJinEspecial) {
+            modalJinEspecial.classList.add("oculta");
+            modalJinEspecial.setAttribute("aria-hidden", "true");
+        }
+
+        // Aquí después vamos a abrir la personalización
+        // de HPDJIN2026PLANTILLA.jpg
+        document.dispatchEvent(
+            new CustomEvent("abrirEdicionJinEspecial")
+        );
+
+    });
+}
+
+if (cerrarModalJinEspecial) {
+    cerrarModalJinEspecial.addEventListener("click", () => {
+        if (modalJinEspecial) {
+            modalJinEspecial.classList.add("oculta");
+            modalJinEspecial.setAttribute("aria-hidden", "true");
+        }
+    });
 }
