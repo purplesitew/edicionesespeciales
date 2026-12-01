@@ -4833,6 +4833,113 @@ if (btnGenerarHPDJin) {
     );
 }
 
+ 
+ // ==========================================
+ // DESCARGAR EDICIÓN CUMPLEAÑOS DE JIN 2026
+ // PREPARAR IMAGEN PARA TIKTOK
+ // ==========================================
+
+async function descargarEdicionHPDJin() {
+
+    if (!edicionJinGenerada) {
+        alert("💜 Primero genera tu edición de Jin.");
+        return;
+    }
+
+    btnDescargarHPDJin.disabled = true;
+
+    try {
+
+        // Obtener imagen personalizada original
+        const imagenOriginal = canvasHPDJin.toDataURL(
+            "image/jpeg",
+            0.98
+        );
+
+        const respuestaOriginal = await fetch(imagenOriginal);
+        const blobOriginal = await respuestaOriginal.blob();
+
+        // Preparar archivo original para descargar
+        const nuevoArchivo = new File(
+            [blobOriginal],
+            "HPDJIN2026-PERSONALIZADA.jpg",
+            { type: "image/jpeg" }
+        );
+
+        // Crear imagen especial para TikTok
+        const imagenTikTok = await crearImagenTikTokEdicion(
+            imagenOriginal
+        );
+
+        const respuestaTikTok = await fetch(imagenTikTok);
+        const blobTikTok = await respuestaTikTok.blob();
+
+        const nuevoArchivoTikTok = new File(
+            [blobTikTok],
+            "HPDJIN2026-TIKTOK.jpg",
+            { type: "image/jpeg" }
+        );
+
+        // Limpiar dirección anterior
+        if (calendarioURL) {
+            URL.revokeObjectURL(calendarioURL);
+        }
+
+        // Guardar archivos preparados
+        calendarioArchivo = nuevoArchivo;
+
+        calendarioURL = URL.createObjectURL(
+            calendarioArchivo
+        );
+
+        archivoTikTokPreparado = nuevoArchivoTikTok;
+
+        // Habilitar compartir
+        btnCompartirTikTok.disabled = false;
+
+        // Mostrar ventana existente de TikTok
+        modalTikTok.classList.remove("oculta");
+
+        mensajeTikTok.textContent =
+            "💜 ¡Feliz cumpleaños, Jin! " +
+            "Tu edición especial está lista. " +
+            "¡Compártela en TikTok!";
+
+        btnDescargaAlternativa.classList.add("oculta");
+
+    } catch (error) {
+
+        console.error(
+            "Error al preparar la edición de Jin:",
+            error
+        );
+
+        alert(
+            "No se pudo preparar la edición de Jin para TikTok."
+        );
+
+    } finally {
+
+        btnDescargarHPDJin.disabled = false;
+
+    }
+
+}
+
+
+// ==========================================
+// ACTIVAR BOTÓN DESCARGAR EDICIÓN DE JIN
+// ==========================================
+
+if (btnDescargarHPDJin) {
+
+    btnDescargarHPDJin.addEventListener(
+        "click",
+        descargarEdicionHPDJin
+    );
+
+}
+
 
     // ==========================================
     // REGISTRAR SERVICE WORKER
