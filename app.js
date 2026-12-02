@@ -5446,32 +5446,75 @@ async function generarActaNacimiento() {
 
     }
 }
+// ==========================================
+// DESCARGAR ACTA DE NACIMIENTO
+// SISTEMA SEGUNDA OPORTUNIDAD
+// ==========================================
 
+function descargarActaNacimiento() {
+
+    if (!actaNacimientoGenerada) {
+        alert("💜 Primero genera tu Acta de Nacimiento.");
+        return;
+    }
+
+    // Comprobar oportunidades disponibles
+    if (!puedeCrearEdicionArmy()) {
+
+        alert(
+            "💜 Ya utilizaste tu oportunidad.\n\n" +
+            "Consigue otra oportunidad con los botones BTS."
+        );
+
+        return;
+    }
+
+    try {
+
+        const enlace = document.createElement("a");
+
+        enlace.href = canvasActaNacimiento.toDataURL(
+            "image/jpeg",
+            0.98
+        );
+
+        enlace.download = "ActaDeNacimientoInstaArmy.jpg";
+
+        document.body.appendChild(enlace);
+        enlace.click();
+        enlace.remove();
+
+        // Registrar oportunidad utilizada
+        registrarEdicionTerminadaArmy();
+
+    } catch (error) {
+
+        console.error(
+            "Error al descargar el Acta de Nacimiento:",
+            error
+        );
+
+        alert("No se pudo descargar el Acta.");
+
+    }
+
+}
 // ==========================================
 // COMPROBAR BOTÓN GENERAR ACTA
 // ==========================================
 
 if (btnGenerarActaNacimiento) {
-
     btnGenerarActaNacimiento.addEventListener(
         "click",
-        () => {
-
-            alert("💜 El botón GENERAR ACTA funciona.");
-
-            generarActaNacimiento();
-
-        }
+        generarActaNacimiento
     );
-
-} else {
-
-    console.error(
-        "No se encontró btnGenerarActaNacimiento en index.html"
-    );
-
 }
-
+if (btnDescargarActaNacimiento) {
+    btnDescargarActaNacimiento.addEventListener(
+        "click",
+        descargarActaNacimiento
+    );
+}
     // ==========================================
     // REGISTRAR SERVICE WORKER
     // ==========================================
