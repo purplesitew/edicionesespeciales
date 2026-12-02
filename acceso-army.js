@@ -74,6 +74,38 @@ const btnPersonalizarJinEspecial =
 const cerrarModalJinEspecial =
     document.getElementById("cerrarModalJinEspecial");
 
+ // ==========================================
+ // CUMPLEAÑOS JIN 2026
+ // RECORDAR FELICITACIÓN COMPLETADA
+ // ==========================================
+
+const CLAVE_JIN_COMPLETADO =
+    "felicitacionJin2026Completada";
+
+function jinYaCompletado() {
+
+    try {
+
+        return localStorage.getItem(
+            CLAVE_JIN_COMPLETADO
+        ) === "si";
+
+    } catch (error) {
+
+        return false;
+
+    }
+}
+
+// Ocultar CERRAR hasta completar la felicitación
+if (cerrarModalJinEspecial) {
+
+    cerrarModalJinEspecial.style.display =
+        jinYaCompletado() ? "block" : "none";
+
+}
+
+
 const SMARTLINK_JIN_ESPECIAL =
     "https://arwf.org/4/48f699d1ce8fdb028c5da863cb56ff61";
 
