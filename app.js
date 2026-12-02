@@ -5348,17 +5348,12 @@ function descargarActaNacimiento() {
         return;
     }
 
-  // ==========================================
+// ==========================================
 // ACTA DE NACIMIENTO
-// PERMITIR DESCARGA EN MODO PRUEBA
+// VERIFICAR OPORTUNIDAD DISPONIBLE
 // ==========================================
 
-const esPruebaActa =
-    new URLSearchParams(window.location.search)
-        .get("pruebaActa") === "1";
-
-// En modo normal se respetan las oportunidades
-if (!esPruebaActa && !puedeCrearEdicionArmy()) {
+if (!puedeCrearEdicionArmy()) {
 
     alert(
         "💜 Ya utilizaste tu oportunidad.\n\n" +
@@ -5383,10 +5378,8 @@ if (!esPruebaActa && !puedeCrearEdicionArmy()) {
         enlace.click();
         enlace.remove();
 
-       // Registrar oportunidad solamente en modo normal
-if (!esPruebaActa) {
-    registrarEdicionTerminadaArmy();
-}
+ // Registrar oportunidad utilizada
+registrarEdicionTerminadaArmy();
 
     } catch (error) {
 
