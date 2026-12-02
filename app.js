@@ -5447,11 +5447,29 @@ async function generarActaNacimiento() {
     }
 }
 
+// ==========================================
+// COMPROBAR BOTÓN GENERAR ACTA
+// ==========================================
+
 if (btnGenerarActaNacimiento) {
+
     btnGenerarActaNacimiento.addEventListener(
         "click",
-        generarActaNacimiento
+        () => {
+
+            alert("💜 El botón GENERAR ACTA funciona.");
+
+            generarActaNacimiento();
+
+        }
     );
+
+} else {
+
+    console.error(
+        "No se encontró btnGenerarActaNacimiento en index.html"
+    );
+
 }
 
     // ==========================================
