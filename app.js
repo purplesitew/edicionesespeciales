@@ -5315,6 +5315,145 @@ if (pruebaActaNacimiento) {
 
 }
 
+ // ==========================================
+ // GENERAR ACTA DE NACIMIENTO INSTA ARMY
+ // ==========================================
+
+const btnGenerarActaNacimiento =
+    document.getElementById("btnGenerarActaNacimiento");
+
+async function generarActaNacimiento() {
+
+    const nombre = nombreActaNacimiento.value.trim();
+    const bias = biasActaNacimiento.value.trim();
+    const fecha = fechaActaNacimiento.value.trim();
+
+    if (!nombre || !bias || !fecha) {
+        alert("💜 Completa nombre, bias y fecha ARMY.");
+        return;
+    }
+
+    // Aceptar únicamente un integrante de BTS
+    const archivoFirma = obtenerFirmaBiasCertificado(bias);
+
+    if (!archivoFirma) {
+        alert(
+            "💜 Elige solamente un bias de BTS:\n" +
+            "RM, Jin, Suga, J-Hope, Jimin, V o Jungkook."
+        );
+        return;
+    }
+
+    actaNacimientoGenerada = false;
+    btnDescargarActaNacimiento.style.display = "none";
+
+    try {
+
+        await document.fonts.load('80px "TangoRegular"');
+
+        const plantilla = await cargarImagenLocal(
+            "./actadenacimientoPlantilla.jpg"
+        );
+
+        canvasActaNacimiento.width = plantilla.naturalWidth;
+        canvasActaNacimiento.height = plantilla.naturalHeight;
+
+        const ctx = canvasActaNacimiento.getContext("2d");
+
+        const ancho = canvasActaNacimiento.width;
+        const alto = canvasActaNacimiento.height;
+
+        ctx.drawImage(plantilla, 0, 0, ancho, alto);
+
+        // Escribir con Tango Regular
+        function escribirActa(texto, x, y, maximo, tamanoInicial) {
+
+            let tamano = ancho * tamanoInicial;
+
+            ctx.save();
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillStyle = "#000000";
+
+            ctx.font = `${tamano}px "TangoRegular"`;
+
+            while (
+                ctx.measureText(texto).width > ancho * maximo &&
+                tamano > ancho * 0.025
+            ) {
+                tamano -= 1;
+                ctx.font = `${tamano}px "TangoRegular"`;
+            }
+
+            ctx.fillText(
+                texto,
+                ancho * x,
+                alto * y,
+                ancho * maximo
+            );
+
+            ctx.restore();
+        }
+
+        // NOMBRE - Laura Zerony
+        escribirActa(nombre, 0.40, 0.408, 0.48, 0.060);
+
+        // FECHA - 13 octubre 2022
+        escribirActa(fecha, 0.51, 0.563, 0.39, 0.055);
+
+        // BIAS - Jimin
+        escribirActa(bias, 0.295, 0.766, 0.29, 0.090);
+
+        // FIRMA SEGÚN EL BIAS
+        const imagenFirma = await cargarImagenLocal(
+            "./" + archivoFirma
+        );
+
+        const zonaFirma = {
+            x: ancho * 0.56,
+            y: alto * 0.63,
+            ancho: ancho * 0.30,
+            alto: alto * 0.16
+        };
+
+        const proporcion = Math.min(
+            zonaFirma.ancho / imagenFirma.naturalWidth,
+            zonaFirma.alto / imagenFirma.naturalHeight
+        );
+
+        const firmaAncho = imagenFirma.naturalWidth * proporcion;
+        const firmaAlto = imagenFirma.naturalHeight * proporcion;
+
+        ctx.drawImage(
+            imagenFirma,
+            zonaFirma.x + (zonaFirma.ancho - firmaAncho) / 2,
+            zonaFirma.y + (zonaFirma.alto - firmaAlto) / 2,
+            firmaAncho,
+            firmaAlto
+        );
+
+        actaNacimientoGenerada = true;
+        btnDescargarActaNacimiento.style.display = "inline-block";
+
+    } catch (error) {
+
+        console.error("Error generando Acta de Nacimiento:", error);
+
+        alert(
+            "No se pudo generar el Acta. " +
+            "Revisa plantilla, fuente y firmas."
+        );
+
+    }
+}
+
+if (btnGenerarActaNacimiento) {
+    btnGenerarActaNacimiento.addEventListener(
+        "click",
+        generarActaNacimiento
+    );
+}
+
     // ==========================================
     // REGISTRAR SERVICE WORKER
     // ==========================================
