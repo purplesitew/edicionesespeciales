@@ -5096,6 +5096,225 @@ if (btnDescargarHPDJin) {
 }
 
 
+ // ==========================================
+ // ABRIR EDITOR ACTA DE NACIMIENTO
+ // ==========================================
+
+const editorActaNacimiento =
+    document.getElementById("editor-acta-nacimiento");
+
+const nombreActaNacimiento =
+    document.getElementById("nombreActaNacimiento");
+
+const biasActaNacimiento =
+    document.getElementById("biasActaNacimiento");
+
+const fechaActaNacimiento =
+    document.getElementById("fechaActaNacimiento");
+
+const btnDescargarActaNacimiento =
+    document.getElementById("btnDescargarActaNacimiento");
+
+const canvasActaNacimiento =
+    document.getElementById("canvasActaNacimiento");
+
+let actaNacimientoGenerada = false;
+
+// Abrir editor cuando presione PERSONALIZAR
+btnPersonalizarActaNacimiento.addEventListener(
+    "click",
+    () => {
+
+        if (!editorActaNacimiento) {
+            alert("No se encontró el editor del Acta.");
+            return;
+        }
+
+        // Cerrar vista previa
+        vistaPrevia.classList.add("oculta");
+
+        // Ocultar galería
+        document.getElementById("menu-disenos")
+            .classList.add("oculta");
+
+        // Limpiar datos anteriores
+        nombreActaNacimiento.value = "";
+        biasActaNacimiento.value = "";
+        fechaActaNacimiento.value = "";
+
+        // Ocultar descarga hasta generar
+        btnDescargarActaNacimiento.style.display = "none";
+
+        actaNacimientoGenerada = false;
+
+        // Limpiar canvas
+        const ctx = canvasActaNacimiento.getContext("2d");
+
+        ctx.clearRect(
+            0,
+            0,
+            canvasActaNacimiento.width,
+            canvasActaNacimiento.height
+        );
+
+        // Mostrar editor
+        editorActaNacimiento.classList.remove("oculta");
+
+        editorActaNacimiento.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }
+);
+
+
+// ==========================================
+// CERRAR EDITOR ACTA DE NACIMIENTO
+// ==========================================
+
+const btnCerrarActaNacimiento =
+    document.getElementById("btnCerrarActaNacimiento");
+
+if (btnCerrarActaNacimiento) {
+
+    btnCerrarActaNacimiento.addEventListener(
+        "click",
+        () => {
+
+            editorActaNacimiento.classList.add("oculta");
+
+            document.getElementById("menu-disenos")
+                .classList.remove("oculta");
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+    );
+
+}
+
+ 
+ // ==========================================
+ // MODO PRUEBA - ACTA DE NACIMIENTO
+ // NO MODIFICA LAS OPORTUNIDADES
+ // ==========================================
+
+const pruebaActaNacimiento =
+    new URLSearchParams(window.location.search)
+        .get("pruebaActa") === "1";
+
+if (pruebaActaNacimiento) {
+
+    const btnPruebaActa =
+        document.createElement("button");
+
+    btnPruebaActa.type = "button";
+    btnPruebaActa.id = "btnPruebaActaNacimiento";
+    btnPruebaActa.textContent =
+        "💜 ABRIR ACTA DE NACIMIENTO";
+
+    btnPruebaActa.style.cssText = `
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20000;
+        padding: 16px 20px;
+        border: 2px solid #e0b3ff;
+        border-radius: 16px;
+        background: #6a0dad;
+        color: white;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        width: 85%;
+        max-width: 350px;
+    `;
+
+    // Colocarlo dentro de la aplicación protegida
+    const contenedorPrueba =
+        document.getElementById("aplicacion");
+
+    if (contenedorPrueba) {
+        contenedorPrueba.appendChild(btnPruebaActa);
+    }
+
+    btnPruebaActa.addEventListener("click", () => {
+
+        // Comprobar que el formulario de acceso
+        // ya haya autorizado la entrada.
+        const modalAcceso =
+            document.getElementById("modalAccesoArmy");
+
+        if (
+            !contenedorPrueba ||
+            contenedorPrueba.inert ||
+            (modalAcceso &&
+             !modalAcceso.classList.contains("oculta"))
+        ) {
+            return;
+        }
+
+        // Comprobar que se está probando el Acta
+        if (!editorActaNacimiento) {
+            alert("No se encontró el editor del Acta.");
+            return;
+        }
+
+        // Abrir el editor existente sin utilizar
+        // el bloqueo de visitas del catálogo.
+        editorActaNacimiento.classList.remove("oculta");
+
+        const menu =
+            document.getElementById("menu-disenos");
+
+        if (menu) {
+            menu.classList.add("oculta");
+        }
+
+        vistaPrevia.classList.add("oculta");
+
+        nombreActaNacimiento.value = "";
+        biasActaNacimiento.value = "";
+        fechaActaNacimiento.value = "";
+
+        btnDescargarActaNacimiento.style.display = "none";
+        actaNacimientoGenerada = false;
+
+        const ctx = canvasActaNacimiento.getContext("2d");
+
+        ctx.clearRect(
+            0, 0,
+            canvasActaNacimiento.width,
+            canvasActaNacimiento.height
+        );
+
+        btnPruebaActa.style.display = "none";
+
+        editorActaNacimiento.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+
+    // Recuperar botón al cerrar el editor
+    const btnCerrarPrueba =
+        document.getElementById("btnCerrarActaNacimiento");
+
+    if (btnCerrarPrueba) {
+        btnCerrarPrueba.addEventListener("click", () => {
+            btnPruebaActa.style.display = "block";
+        });
+    }
+
+}
+
     // ==========================================
     // REGISTRAR SERVICE WORKER
     // ==========================================
