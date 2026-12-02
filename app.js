@@ -4737,14 +4737,52 @@ const btnCerrarHPDJin = document.getElementById(
     "btnCerrarHPDJin"
 );
 
+
+ // ==========================================
+ // CUMPLEAÑOS DE JIN 2026
+ // CERRAR EDITOR SOLO SI YA COMPLETÓ
+ // ==========================================
+
 if (btnCerrarHPDJin) {
 
     btnCerrarHPDJin.addEventListener("click", () => {
 
+        let jinCompletado = false;
+
+        try {
+
+            jinCompletado =
+                localStorage.getItem(
+                    "felicitacionJin2026Completada"
+                ) === "si";
+
+        } catch (error) {
+
+            console.warn(
+                "No se pudo verificar el progreso de Jin:",
+                error
+            );
+
+        }
+
+        // Impedir cerrar sin solicitar la descarga
+        if (!jinCompletado) {
+
+            alert(
+                "💜 Primero personaliza y descarga " +
+                "tu felicitación de cumpleaños para Jin."
+            );
+
+            return;
+
+        }
+
+        // Cerrar editor
         document.getElementById(
             "editor-hpdjin2026"
         ).classList.add("oculta");
 
+        // Regresar al catálogo
         document.getElementById(
             "menu-disenos"
         ).classList.remove("oculta");
@@ -4757,6 +4795,7 @@ if (btnCerrarHPDJin) {
     });
 
 }
+
 
     
  // ==========================================
