@@ -5458,16 +5458,25 @@ function descargarActaNacimiento() {
         return;
     }
 
-    // Comprobar oportunidades disponibles
-    if (!puedeCrearEdicionArmy()) {
+  // ==========================================
+// ACTA DE NACIMIENTO
+// PERMITIR DESCARGA EN MODO PRUEBA
+// ==========================================
 
-        alert(
-            "💜 Ya utilizaste tu oportunidad.\n\n" +
-            "Consigue otra oportunidad con los botones BTS."
-        );
+const esPruebaActa =
+    new URLSearchParams(window.location.search)
+        .get("pruebaActa") === "1";
 
-        return;
-    }
+// En modo normal se respetan las oportunidades
+if (!esPruebaActa && !puedeCrearEdicionArmy()) {
+
+    alert(
+        "💜 Ya utilizaste tu oportunidad.\n\n" +
+        "Consigue otra oportunidad con los botones BTS."
+    );
+
+    return;
+}
 
     try {
 
@@ -5484,8 +5493,10 @@ function descargarActaNacimiento() {
         enlace.click();
         enlace.remove();
 
-        // Registrar oportunidad utilizada
-        registrarEdicionTerminadaArmy();
+       // Registrar oportunidad solamente en modo normal
+if (!esPruebaActa) {
+    registrarEdicionTerminadaArmy();
+}
 
     } catch (error) {
 
