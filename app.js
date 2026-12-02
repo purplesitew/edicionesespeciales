@@ -2561,24 +2561,51 @@ btnCompartirTikTok.addEventListener("click", () => {
     // CONSERVAR LAS DEMÁS EDICIONES
     // ==========================================
 
-    if (esEdicionCumpleJin) {
+if (esEdicionCumpleJin) {
 
-        const enlaceJin = document.createElement("a");
+    // Descargar felicitación personalizada de Jin
+    const enlaceJin = document.createElement("a");
 
-        enlaceJin.href = calendarioURL;
-        enlaceJin.download =
-            "HPDJIN2026-PERSONALIZADA.jpg";
+    enlaceJin.href = calendarioURL;
+    enlaceJin.download =
+        "HPDJIN2026-PERSONALIZADA.jpg";
 
-        document.body.appendChild(enlaceJin);
-        enlaceJin.click();
-        enlaceJin.remove();
+    document.body.appendChild(enlaceJin);
+    enlaceJin.click();
+    enlaceJin.remove();
 
-    } else {
+    // ==========================================
+    // RECORDAR QUE YA SOLICITÓ LA DESCARGA
+    // DE SU FELICITACIÓN DE JIN
+    // ==========================================
 
-        // Las demás ediciones siguen funcionando igual
-        descargarCalendarioSeleccionado();
+    try {
+
+        localStorage.setItem(
+            "felicitacionJin2026Completada",
+            "si"
+        );
+
+        console.log(
+            "💜 Felicitación de Jin registrada."
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "No se pudo guardar el progreso de Jin:",
+            error
+        );
 
     }
+
+} else {
+
+    // Las demás ediciones permanecen iguales
+    descargarCalendarioSeleccionado();
+
+}
+
 
 
     if (!puedeCompartir) {
