@@ -2150,3 +2150,178 @@ body {
     font-size: 20px;
     cursor: pointer;
 }
+/* ==========================================
+   EDITOR CUMPLEAÑOS DE JIN 2026
+========================================== */
+
+.editor-jin {
+    min-height: 100vh;
+    padding: 30px 16px 50px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    box-sizing: border-box;
+}
+
+.editor-jin-panel {
+    width: min(100%, 560px);
+
+    background: rgba(255, 240, 248, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 3px solid rgba(255, 108, 196, 0.55);
+    border-radius: 28px;
+
+    box-shadow:
+        0 10px 30px rgba(100, 0, 80, 0.25),
+        0 0 18px rgba(255, 105, 180, 0.30);
+
+    padding: 24px 18px 26px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.editor-jin-encabezado {
+    margin-bottom: 20px;
+}
+
+.editor-jin-icono {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.editor-jin-titulo {
+    margin: 0;
+    font-size: clamp(1.8rem, 4.5vw, 2.2rem);
+    color: #7a0f6f;
+    font-weight: 800;
+    text-shadow: 0 2px 10px rgba(255,255,255,0.8);
+}
+
+.editor-jin-subtitulo {
+    margin: 10px 0 0;
+    color: #8a2e76;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.editor-jin-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.editor-jin-label {
+    color: #7a0f6f;
+    font-weight: 700;
+    font-size: 1rem;
+    text-align: left;
+    padding-left: 6px;
+}
+
+.editor-jin-input {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 2px solid rgba(214, 86, 171, 0.45);
+
+    background: rgba(255, 255, 255, 0.92);
+    color: #5f2351;
+    font-size: 1rem;
+    outline: none;
+
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.editor-jin-input:focus {
+    border-color: #d64eb2;
+    box-shadow:
+        0 0 0 3px rgba(214, 78, 178, 0.18),
+        inset 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.editor-jin-btn {
+    border: none;
+    border-radius: 18px;
+    padding: 14px 18px;
+
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+
+    transition: transform 0.18s ease,
+                box-shadow 0.18s ease,
+                opacity 0.18s ease;
+}
+
+.editor-jin-btn:hover {
+    transform: translateY(-1px);
+}
+
+.editor-jin-btn:active {
+    transform: scale(0.98);
+}
+
+.editor-jin-btn-generar {
+    margin-top: 6px;
+    background: linear-gradient(135deg, #ff60bf, #9f53ff);
+    color: #ffffff;
+    box-shadow: 0 10px 20px rgba(159, 83, 255, 0.25);
+}
+
+.editor-jin-canvas-wrap {
+    margin-top: 6px;
+    margin-bottom: 18px;
+
+    padding: 12px;
+    border-radius: 24px;
+
+    background: rgba(255, 255, 255, 0.45);
+    border: 2px dashed rgba(214, 78, 178, 0.35);
+}
+
+.editor-jin-canvas {
+    display: block;
+    width: 100%;
+    max-width: 430px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+}
+
+.editor-jin-botones-finales {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.editor-jin-btn-descargar {
+    background: linear-gradient(135deg, #b04cff, #ff62c0);
+    color: #ffffff;
+    box-shadow: 0 10px 20px rgba(176, 76, 255, 0.22);
+}
+
+.editor-jin-btn-cerrar {
+    background: rgba(255, 255, 255, 0.88);
+    color: #7a0f6f;
+    border: 2px solid rgba(122, 15, 111, 0.18);
+}
+
+@media (min-width: 768px) {
+    .editor-jin {
+        padding-top: 40px;
+        padding-bottom: 60px;
+    }
+
+    .editor-jin-panel {
+        padding: 28px 24px 30px;
+    }
+}
