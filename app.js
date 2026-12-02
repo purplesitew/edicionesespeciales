@@ -5409,12 +5409,17 @@ async function generarActaNacimiento() {
             "./" + archivoFirma
         );
 
-        const zonaFirma = {
-            x: ancho * 0.56,
-            y: alto * 0.63,
-            ancho: ancho * 0.30,
-            alto: alto * 0.16
-        };
+       // ==========================================
+// FIRMA ACTA DE NACIMIENTO
+// MÁS GRANDE Y MÁS ABAJO
+// ==========================================
+
+const zonaFirma = {
+    x: ancho * 0.53,
+    y: alto * 0.67,
+    ancho: ancho * 0.36,
+    alto: alto * 0.19
+};
 
         const proporcion = Math.min(
             zonaFirma.ancho / imagenFirma.naturalWidth,
