@@ -694,52 +694,82 @@
 <!-- ==========================================
      EDITOR CUMPLEAÑOS DE JIN 2026
 ========================================== -->
+<section id="editor-hpdjin2026" class="editor-jin oculta">
 
-<section id="editor-hpdjin2026" class="oculta"
-    style="padding:20px; text-align:center;">
+    <div class="editor-jin-panel">
 
-    <h2>💜 Cumpleaños de Jin 2026</h2>
+        <div class="editor-jin-encabezado">
+            <div class="editor-jin-icono">💜</div>
 
-    <p>Personaliza tu edición especial</p>
+            <h2 class="editor-jin-titulo">
+                Cumpleaños de Jin 2026
+            </h2>
 
-    <label for="nombreHPDJin">Nombre</label>
-    <input
-        type="text"
-        id="nombreHPDJin"
-        placeholder="Escribe tu nombre"
-        maxlength="100"
-        style="display:block;width:90%;max-width:350px;margin:10px auto;padding:12px;"
-    >
+            <p class="editor-jin-subtitulo">
+                Personaliza tu felicitación especial para Jin
+            </p>
+        </div>
 
-    <label for="paisHPDJin">País</label>
-    <input
-        type="text"
-        id="paisHPDJin"
-        placeholder="Escribe tu país"
-        maxlength="100"
-        style="display:block;width:90%;max-width:350px;margin:10px auto;padding:12px;"
-    >
+        <div class="editor-jin-formulario">
 
-    <button type="button" id="btnGenerarHPDJin">
-        💜 GENERAR EDICIÓN
-    </button>
+            <label for="nombreHPDJin" class="editor-jin-label">
+                Nombre
+            </label>
 
-    <canvas
-        id="canvasHPDJin"
-        style="display:block;width:100%;max-width:450px;height:auto;margin:20px auto;"
-    ></canvas>
+            <input
+                type="text"
+                id="nombreHPDJin"
+                class="editor-jin-input"
+                placeholder="Escribe tu nombre"
+                maxlength="100"
+            >
 
-    <button
-        type="button"
-        id="btnDescargarHPDJin"
-        style="display:none;"
-    >
-        💜 DESCARGAR
-    </button>
+            <label for="paisHPDJin" class="editor-jin-label">
+                País
+            </label>
 
-    <button type="button" id="btnCerrarHPDJin">
-        CERRAR
-    </button>
+            <input
+                type="text"
+                id="paisHPDJin"
+                class="editor-jin-input"
+                placeholder="Escribe tu país"
+                maxlength="100"
+            >
+
+            <button
+                type="button"
+                id="btnGenerarHPDJin"
+                class="editor-jin-btn editor-jin-btn-generar"
+            >
+                💜 GENERAR EDICIÓN
+            </button>
+
+        </div>
+
+        <div class="editor-jin-canvas-wrap">
+            <canvas id="canvasHPDJin" class="editor-jin-canvas"></canvas>
+        </div>
+
+        <div class="editor-jin-botones-finales">
+            <button
+                type="button"
+                id="btnDescargarHPDJin"
+                class="editor-jin-btn editor-jin-btn-descargar"
+                style="display:none;"
+            >
+                💜 DESCARGAR
+            </button>
+
+            <button
+                type="button"
+                id="btnCerrarHPDJin"
+                class="editor-jin-btn editor-jin-btn-cerrar"
+            >
+                CERRAR
+            </button>
+        </div>
+
+    </div>
 
 </section>
 
