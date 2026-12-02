@@ -2325,3 +2325,193 @@ body {
         padding: 28px 24px 30px;
     }
 }
+
+/* ==========================================
+   EDITOR ACTA DE NACIMIENTO INSTA ARMY
+   DISEÑO EXCLUSIVO
+========================================== */
+
+#editor-acta-nacimiento {
+    width: min(94%, 520px);
+    box-sizing: border-box;
+    margin: 30px auto;
+    padding: 28px 18px !important;
+
+    background: linear-gradient(
+        155deg,
+        #281139,
+        #4b2064,
+        #281139
+    );
+
+    border: 2px solid #c987ed;
+    border-radius: 24px;
+
+    box-shadow:
+        0 12px 38px rgba(0, 0, 0, 0.45),
+        0 0 24px rgba(199, 135, 237, 0.22);
+
+    color: #ffffff;
+    text-align: center;
+}
+
+/* TÍTULO PRINCIPAL */
+
+#editor-acta-nacimiento h2 {
+    font-size: clamp(23px, 5vw, 32px);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.3;
+    text-shadow: 0 2px 12px #a437c1;
+    margin: 0 0 12px;
+}
+
+/* DESCRIPCIÓN */
+
+#editor-acta-nacimiento p {
+    color: #efd2ff;
+    font-size: 15px;
+    margin-bottom: 26px;
+}
+
+/* ETIQUETAS */
+
+#editor-acta-nacimiento label {
+    display: block;
+    color: #f5dcff;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: left;
+    max-width: 390px;
+    margin: 18px auto 6px;
+}
+
+/* CAMPOS DEL FORMULARIO */
+
+#editor-acta-nacimiento input {
+    display: block;
+    box-sizing: border-box;
+
+    width: 100% !important;
+    max-width: 390px !important;
+
+    margin: 0 auto 14px !important;
+    padding: 15px 16px !important;
+
+    background: #ffffff;
+    color: #321345;
+
+    border: 2px solid #ddaced;
+    border-radius: 13px;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#editor-acta-nacimiento input:focus {
+    border-color: #ef67d6;
+    box-shadow: 0 0 12px rgba(239, 103, 214, 0.4);
+}
+
+#editor-acta-nacimiento input::placeholder {
+    color: #967a9e;
+}
+
+/* BOTONES GENERALES */
+
+#editor-acta-nacimiento button {
+    box-sizing: border-box;
+    display: block;
+
+    width: 100%;
+    max-width: 390px;
+
+    padding: 15px 18px;
+    margin: 14px auto;
+
+    font-size: 16px;
+    font-weight: 800;
+
+    border-radius: 15px;
+    cursor: pointer;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#editor-acta-nacimiento button:active {
+    transform: scale(0.97);
+}
+
+/* GENERAR ACTA */
+
+#btnGenerarActaNacimiento {
+    color: #ffffff;
+    background: linear-gradient(
+        135deg,
+        #a224c5,
+        #eb49ae
+    );
+
+    border: 2px solid #ffb9ec;
+
+    box-shadow: 0 5px 18px rgba(219, 66, 185, 0.4);
+}
+
+/* IMAGEN GENERADA */
+
+#canvasActaNacimiento {
+    display: block;
+    width: 100% !important;
+    max-width: 390px !important;
+    height: auto;
+
+    margin: 24px auto !important;
+
+    border: 3px solid #e2b3f3;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+}
+
+/* DESCARGAR ACTA */
+
+#btnDescargarActaNacimiento {
+    color: #ffffff;
+    background: linear-gradient(
+        135deg,
+        #7f1eae,
+        #c943cc
+    );
+
+    border: 2px solid #e7baff;
+}
+
+/* CERRAR EDITOR */
+
+#btnCerrarActaNacimiento {
+    color: #6b2787;
+    background: #ffffff;
+
+    border: 2px solid #e0b3ff;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 480px) {
+
+    #editor-acta-nacimiento {
+        margin: 15px auto;
+        padding: 22px 14px !important;
+        border-radius: 19px;
+    }
+
+    #editor-acta-nacimiento button {
+        font-size: 15px;
+    }
+
+}
