@@ -530,7 +530,39 @@ btnAvisarEdicion.parentElement.insertBefore(
     btnAvisarEdicion
 );
 
-    
+   
+ // ==========================================
+ // BOTÓN PERSONALIZAR ACTA DE NACIMIENTO
+ // ==========================================
+
+const btnPersonalizarActaNacimiento =
+    document.createElement("button");
+
+btnPersonalizarActaNacimiento.type = "button";
+
+btnPersonalizarActaNacimiento.id =
+    "btnPersonalizarActaNacimiento";
+
+btnPersonalizarActaNacimiento.textContent =
+    "💜 PERSONALIZAR ACTA DE NACIMIENTO";
+
+btnPersonalizarActaNacimiento.style.display = "none";
+
+btnPersonalizarActaNacimiento.style.background =
+    "linear-gradient(135deg, #6a0dad, #b06cff)";
+
+btnPersonalizarActaNacimiento.style.color = "#ffffff";
+btnPersonalizarActaNacimiento.style.border = "2px solid #c58aff";
+btnPersonalizarActaNacimiento.style.borderRadius = "14px";
+btnPersonalizarActaNacimiento.style.padding = "14px 18px";
+btnPersonalizarActaNacimiento.style.fontWeight = "bold";
+btnPersonalizarActaNacimiento.style.cursor = "pointer";
+
+btnAvisarEdicion.parentElement.insertBefore(
+    btnPersonalizarActaNacimiento,
+    btnAvisarEdicion
+);
+ 
 // ==========================================
 // BOTÓN EXCLUSIVO DIPLOMA INSTA ARMY
 // ==========================================
