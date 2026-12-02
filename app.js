@@ -722,6 +722,15 @@ if (todasLasEdicionesVisitadas()) {
     btnAvisarEdicion.style.display = "none";
     btnDescargar.style.display = "none";
 }
+
+     // ==========================================
+// MOSTRAR BOTÓN PERSONALIZAR ACTA
+// ==========================================
+
+btnPersonalizarActaNacimiento.style.display =
+    archivo === "actadenacimiento.jpg"
+        ? "inline-block"
+        : "none";
           // ==========================================
 // MOSTRAR BOTÓN PERSONALIZAR DIPLOMA
 // ==========================================
@@ -790,7 +799,8 @@ if (btnAvisarEdicion) {
             !esBienestar &&
             archivo !== "diplomainstaarmy.jpg" &&
             archivo !== "Etiquetacola.jpg" &&
-            archivo !== "instaarmy2026.jpg"
+            archivo !== "instaarmy2026.jpg" &&
+            archivo !== "actadenacimiento.jpg"
         )
         ? "inline-block"
         : "none";
@@ -862,15 +872,16 @@ if (!catalogoArmyCompleto || oportunidadesArmy === 0) {
     }
 
     // Ocultar botones de personalización
-    const botonesPersonalizarArmy = [
-        btnPersonalizarBank,
-        btnPersonalizarBankPlatinum,
-        btnPersonalizarBienestar,
-        btnPersonalizarCertificadoBautismo,
-        btnPersonalizarDiploma,
-        btnPersonalizarEtiquetaCola,
-        btnPersonalizar2026
-    ];
+ const botonesPersonalizarArmy = [
+    btnPersonalizarBank,
+    btnPersonalizarBankPlatinum,
+    btnPersonalizarBienestar,
+    btnPersonalizarCertificadoBautismo,
+    btnPersonalizarDiploma,
+    btnPersonalizarEtiquetaCola,
+    btnPersonalizar2026,
+    btnPersonalizarActaNacimiento
+];
 
     botonesPersonalizarArmy.forEach((boton) => {
 
