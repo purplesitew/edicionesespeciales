@@ -6,7 +6,7 @@
 
 // Cambiar este número cuando se actualice
 // la versión de la aplicación.
-const CACHE_VERSION = "ediciones-especiales-v3";
+const CACHE_VERSION = "ediciones-especiales-v4";
 
 // Archivos principales de la PWA
 const ARCHIVOS_PRINCIPALES = [
@@ -17,6 +17,7 @@ const ARCHIVOS_PRINCIPALES = [
     "./manifest.json",
     "./inicio.jpg",
     "./fondo.jpg",
+    "./acceso-army.js",
     "./BeinTiSiete.jpg",
     "./BeinTiSieteplantilla.jpg",
     "./AstralMelt-Regular.ttf"
