@@ -97,11 +97,10 @@ function jinYaCompletado() {
     }
 }
 
-// Ocultar CERRAR hasta completar la felicitación
+// Permitir cerrar sin completar la felicitación
 if (cerrarModalJinEspecial) {
 
-    cerrarModalJinEspecial.style.display =
-        jinYaCompletado() ? "block" : "none";
+    cerrarModalJinEspecial.style.display = "block";
 
 }
 
@@ -226,27 +225,7 @@ setTimeout(() => {
         aplicacionArmy.inert = false;
     }
 
-    // Mostrar la edición especial de Jin
-    if (modalJinEspecial) {
-
-        modalJinEspecial.classList.remove("oculta");
-
-        modalJinEspecial.setAttribute(
-            "aria-hidden",
-            "false"
-        );
-
-        console.log(
-            "💜 Edición especial de Jin mostrada"
-        );
-
-    } else {
-
-        console.error(
-            "No se encontró modalJinEspecial"
-        );
-
-    }
+   
 
 }, 1000);
 
