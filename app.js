@@ -1069,6 +1069,11 @@ if (
 // SOLO DESPUÉS DE VER TODO EL CATÁLOGO
 // ==========================================
 
+btnPersonalizarBeinTiSiete.style.display =
+    archivo === "BeinTiSiete.jpg"
+        ? "inline-block"
+        : "none";
+
 const catalogoArmyCompleto = todasLasEdicionesVisitadas();
 
 if (!catalogoArmyCompleto || oportunidadesArmy === 0) {
@@ -1081,10 +1086,7 @@ if (!catalogoArmyCompleto || oportunidadesArmy === 0) {
     if (btnDescargar) {
         btnDescargar.style.display = "none";
     }
- btnPersonalizarBeinTiSiete.style.display =
-    archivo === "BeinTiSiete.jpg"
-        ? "inline-block"
-        : "none";
+ 
     // Ocultar botones de personalización
  const botonesPersonalizarArmy = [
   btnPersonalizarBeinTiSiete,
