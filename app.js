@@ -207,12 +207,14 @@ const instruccionesCalendarios = "instruccionesE.jpg";
 
 
 const edicionesPendientes = [
+ 
+
 
     // ==========================================
     // ORDEN PRINCIPAL DE EDICIONES ESPECIALES
     // DESPUÉS DE LOS CALENDARIOS E1 - E8
     // ==========================================
-
+    "BeinTiSiete.jpg",
     "instaarmybank.jpg",
     "instaarmybankplatinum.jpg",
     "instaarmybienestar.jpg",
@@ -438,6 +440,213 @@ function registrarEdicionTerminadaArmy() {
 const btnAvisarEdicion = document.getElementById(
     "btnAvisarEdicion"
 );
+
+ // Botón exclusivo para BeinTiSiete 2027
+
+const btnPersonalizarBeinTiSiete = document.createElement("button");
+
+btnPersonalizarBeinTiSiete.type = "button";
+btnPersonalizarBeinTiSiete.id = "btnPersonalizarBeinTiSiete";
+btnPersonalizarBeinTiSiete.textContent = "✨ PERSONALIZAR MI BEINTISIETE";
+btnPersonalizarBeinTiSiete.style.display = "none";
+
+btnPersonalizarBeinTiSiete.style.background = "#D4AF37";
+btnPersonalizarBeinTiSiete.style.color = "#111111";
+btnPersonalizarBeinTiSiete.style.border = "2px solid #f5d98c";
+btnPersonalizarBeinTiSiete.style.borderRadius = "12px";
+btnPersonalizarBeinTiSiete.style.padding = "13px 16px";
+btnPersonalizarBeinTiSiete.style.fontWeight = "bold";
+btnPersonalizarBeinTiSiete.style.cursor = "pointer";
+
+btnAvisarEdicion.parentElement.insertBefore(
+    btnPersonalizarBeinTiSiete,
+    btnAvisarEdicion
+);
+
+ btnPersonalizarBeinTiSiete.addEventListener("click", () => {
+
+    if (!puedeCrearEdicionArmy()) {
+        return;
+    }
+
+    vistaPrevia.classList.add("oculta");
+
+    document.getElementById("menu-disenos")
+        .classList.add("oculta");
+
+    document.getElementById("nombreBeinTiSiete").value = "";
+
+    document.getElementById("btnDescargarBeinTiSiete")
+        .style.display = "none";
+
+    const canvas = document.getElementById("canvasBeinTiSiete");
+
+    canvas.width = 960;
+    canvas.height = 1280;
+
+    document.getElementById("editor-beintisiete")
+        .classList.remove("oculta");
+
+    window.scrollTo(0, 0);
+
+});
+ // GENERAR BEINTISIETE 2027
+
+document.getElementById("btnGenerarBeinTiSiete")
+    .addEventListener("click", async () => {
+
+    const nombre = document.getElementById(
+        "nombreBeinTiSiete"
+    ).value.trim();
+
+    if (!nombre) {
+        alert("Por favor, escribe tu nombre.");
+        return;
+    }
+
+    const canvas = document.getElementById("canvasBeinTiSiete");
+    const contexto = canvas.getContext("2d");
+
+    try {
+
+        await document.fonts.load('65px "AstralMeltArmy"');
+
+        const plantilla = new Image();
+
+        await new Promise((resolve, reject) => {
+            plantilla.onload = resolve;
+            plantilla.onerror = reject;
+            plantilla.src = "./BeinTiSieteplantilla.jpg";
+        });
+
+        canvas.width = 960;
+        canvas.height = 1280;
+
+        contexto.drawImage(plantilla, 0, 0, 960, 1280);
+
+        let tamano = 65;
+
+        contexto.textAlign = "center";
+        contexto.textBaseline = "bottom";
+        contexto.fillStyle = "#D4AF37";
+        contexto.font = `${tamano}px "AstralMeltArmy"`;
+
+        while (
+            contexto.measureText(nombre).width > 420 &&
+            tamano > 20
+        ) {
+            tamano--;
+            contexto.font = `${tamano}px "AstralMeltArmy"`;
+        }
+
+        contexto.fillText(nombre, 558, 718, 420);
+
+        document.getElementById("btnDescargarBeinTiSiete")
+            .style.display = "block";
+
+    } catch (error) {
+
+        console.error(error);
+        alert("No se pudo generar la edición.");
+
+    }
+
+});
+
+ // DESCARGAR BEINTISIETE Y COMPARTIR EN TIKTOK
+
+document.getElementById("btnDescargarBeinTiSiete")
+    .addEventListener("click", async () => {
+
+    if (!puedeCrearEdicionArmy()) {
+        alert("💜 Ya utilizaste tu oportunidad.");
+        return;
+    }
+
+    const boton = document.getElementById(
+        "btnDescargarBeinTiSiete"
+    );
+
+    boton.disabled = true;
+
+    try {
+
+        const canvas = document.getElementById(
+            "canvasBeinTiSiete"
+        );
+
+        const imagenOriginal = canvas.toDataURL(
+            "image/jpeg",
+            0.98
+        );
+
+        const respuesta = await fetch(imagenOriginal);
+        const blob = await respuesta.blob();
+
+        calendarioArchivo = new File(
+            [blob],
+            "BeinTiSiete.jpg",
+            { type: "image/jpeg" }
+        );
+
+        if (calendarioURL) {
+            URL.revokeObjectURL(calendarioURL);
+        }
+
+        calendarioURL = URL.createObjectURL(
+            calendarioArchivo
+        );
+
+        const imagenTikTok = await crearImagenTikTokEdicion(
+            "./BeinTiSiete.jpg"
+        );
+
+        const respuestaTikTok = await fetch(imagenTikTok);
+        const blobTikTok = await respuestaTikTok.blob();
+
+        archivoTikTokPreparado = new File(
+            [blobTikTok],
+            "BeinTiSiete-TikTok.jpg",
+            { type: "image/jpeg" }
+        );
+
+        btnCompartirTikTok.disabled = false;
+
+        modalTikTok.classList.remove("oculta");
+
+        mensajeTikTok.textContent =
+            "💜 ¡Tu edición BeinTiSiete está lista! " +
+            "Apóyanos compartiéndola en TikTok.";
+
+        btnDescargaAlternativa.classList.add("oculta");
+
+    } catch (error) {
+
+        console.error(error);
+        alert("No se pudo preparar la descarga.");
+
+    } finally {
+
+        boton.disabled = false;
+
+    }
+
+});
+
+ // CERRAR EDITOR BEINTISIETE
+
+document.getElementById("btnCerrarBeinTiSiete")
+    .addEventListener("click", () => {
+
+    document.getElementById("editor-beintisiete")
+        .classList.add("oculta");
+
+    document.getElementById("menu-disenos")
+        .classList.remove("oculta");
+
+    window.scrollTo(0, 0);
+
+});
     // Botón exclusivo para personalizar Insta Army Bank
 const btnPersonalizarBank = document.createElement("button");
     // Botón exclusivo para personalizar Insta Army Bienestar
@@ -642,15 +851,16 @@ todosLosDisenos.forEach((archivo) => {
         // AL SELECCIONAR OTRA EDICIÓN
         // ==========================================
 
-        const editoresArmy = [
-            "editor-instaarmybank",
-            "editor-instaarmybankplatinum",
-            "editor-instaarmybienestar",
-            "editor-certificado-bautismo",
-            "editor-diploma-instaarmy",
-            "editor-etiqueta-cola",
-            "editor-instaarmy2026"
-        ];
+       const editoresArmy = [
+    "editor-instaarmybank",
+    "editor-instaarmybankplatinum",
+    "editor-instaarmybienestar",
+    "editor-certificado-bautismo",
+    "editor-diploma-instaarmy",
+    "editor-etiqueta-cola",
+    "editor-instaarmy2026",
+    "editor-beintisiete"
+];
 
         editoresArmy.forEach((idEditor) => {
 
@@ -799,6 +1009,7 @@ if (btnAvisarEdicion) {
             !esBienestar &&
             archivo !== "diplomainstaarmy.jpg" &&
             archivo !== "Etiquetacola.jpg" &&
+            archivo !== "BeinTiSiete.jpg" &&
             archivo !== "instaarmy2026.jpg" &&
             archivo !== "actadenacimiento.jpg"
         )
@@ -870,9 +1081,13 @@ if (!catalogoArmyCompleto || oportunidadesArmy === 0) {
     if (btnDescargar) {
         btnDescargar.style.display = "none";
     }
-
+ btnPersonalizarBeinTiSiete.style.display =
+    archivo === "BeinTiSiete.jpg"
+        ? "inline-block"
+        : "none";
     // Ocultar botones de personalización
  const botonesPersonalizarArmy = [
+  btnPersonalizarBeinTiSiete,
     btnPersonalizarBank,
     btnPersonalizarBankPlatinum,
     btnPersonalizarBienestar,
@@ -2350,7 +2565,10 @@ if (
     // ==========================================
 
     if (
-        calendarioArchivo.name === "InstaArmy2026.jpg" &&
+        (
+    calendarioArchivo.name === "InstaArmy2026.jpg" ||
+    calendarioArchivo.name === "BeinTiSiete.jpg"
+   ) &&
         !puedeCrearEdicionArmy()
     ) {
 
@@ -2392,13 +2610,14 @@ if (
     // REGISTRAR DESCARGA INSTA ARMY 2026
     // ==========================================
 
-    if (
-        calendarioArchivo.name === "InstaArmy2026.jpg"
-    ) {
+ if (
+    calendarioArchivo.name === "InstaArmy2026.jpg" ||
+    calendarioArchivo.name === "BeinTiSiete.jpg"
+) {
 
-        registrarEdicionTerminadaArmy();
+    registrarEdicionTerminadaArmy();
 
-    }
+}
 
     // ==========================================
     // INSTA ARMY BANK
