@@ -6,7 +6,7 @@
 
 // Cambiar este número cuando se actualice
 // la versión de la aplicación.
-const CACHE_VERSION = "ediciones-especiales-v6";
+const CACHE_VERSION = "ediciones-especiales-v7";
 
 // Archivos principales de la PWA
 const ARCHIVOS_PRINCIPALES = [
