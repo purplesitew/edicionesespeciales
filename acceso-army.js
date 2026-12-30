@@ -537,7 +537,7 @@ ctx.fillStyle = "#FFFFFF";
 ctx.textAlign = "center";
 ctx.font = "bold 40px Arial";
 
-ctx.fillText("Ahora Veitisiete se escribe", 480, 605);
+ctx.fillText("Ahora veintisiete se escribe", 480, 605);
 
 ctx.fillStyle = "#F5D98C";
 ctx.font = "bold 48px Arial";
