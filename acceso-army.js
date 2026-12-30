@@ -479,3 +479,218 @@ btnGenerarBeinTiSieteObligatorio
     }
 
 });
+// ==========================================
+// ABRIR VENTANA TIKTOK BEINTISIETE OBLIGATORIO
+// ==========================================
+
+const modalTikTokBeinTiSieteObligatorio =
+    document.getElementById(
+        "modalTikTokBeinTiSieteObligatorio"
+    );
+
+const btnDescargarBeinTiSieteObligatorio =
+    document.getElementById(
+        "btnDescargarBeinTiSieteObligatorio"
+    );
+
+const btnTikTokBeinTiSieteObligatorio =
+    document.getElementById(
+        "btnTikTokBeinTiSieteObligatorio"
+    );
+
+btnDescargarBeinTiSieteObligatorio
+    .addEventListener("click", () => {
+
+        modalTikTokBeinTiSieteObligatorio
+            .classList.remove("oculta");
+
+        modalTikTokBeinTiSieteObligatorio
+            .setAttribute("aria-hidden", "false");
+
+    });
+// ==========================================
+// IMAGEN PROMOCIONAL BEINTISIETE PARA TIKTOK
+// ==========================================
+
+async function crearTikTokBeinTiSieteObligatorio() {
+
+    const imagen = new Image();
+
+    await new Promise((resolve, reject) => {
+
+        imagen.onload = resolve;
+        imagen.onerror = reject;
+        imagen.src = "./BeinTiSiete.jpg";
+
+    });
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = 960;
+    canvas.height = 1280;
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.drawImage(imagen, 0, 0, 960, 1280);
+
+    // Franja promocional morada
+    ctx.fillStyle = "#800080";
+    ctx.fillRect(0, 490, 960, 300);
+
+    // Texto promocional
+    ctx.fillStyle = "#FFFFFF";
+    ctx.textAlign = "center";
+    ctx.font = "bold 52px Arial";
+
+    ctx.fillText("QUÉ FÁCIL TENER", 480, 570);
+    ctx.fillText("LAS EDICIONES", 480, 650);
+    ctx.fillText("ESPECIALES 💜", 480, 730);
+
+    const blob = await new Promise(resolve => {
+
+        canvas.toBlob(resolve, "image/jpeg", 0.98);
+
+    });
+
+    return new File(
+        [blob],
+        "BeinTiSiete-TikTok.jpg",
+        { type: "image/jpeg" }
+    );
+
+}
+// ==========================================
+// FINALIZAR BEINTISIETE OBLIGATORIO
+// ==========================================
+
+let archivoTikTokBeinTiSiete = null;
+
+btnTikTokBeinTiSieteObligatorio
+    .addEventListener("click", async () => {
+
+    const boton = btnTikTokBeinTiSieteObligatorio;
+
+    const mensaje = document.getElementById(
+        "mensajeTikTokBeinTiSieteObligatorio"
+    );
+
+    boton.disabled = true;
+
+    try {
+
+        if (!archivoTikTokBeinTiSiete) {
+
+            const canvas = document.getElementById(
+                "canvasBeinTiSieteObligatorio"
+            );
+
+            archivoTikTokBeinTiSiete =
+                await crearTikTokBeinTiSieteObligatorio();
+
+            // Descargar edición personalizada
+            const enlace = document.createElement("a");
+
+            enlace.href = canvas.toDataURL(
+                "image/jpeg", 0.98
+            );
+
+            enlace.download = "BeinTiSiete2027.jpg";
+
+            document.body.appendChild(enlace);
+            enlace.click();
+            enlace.remove();
+
+            mensaje.textContent =
+                "💜 Tu edición está lista. Ahora compártela.";
+
+            boton.textContent = "COMPARTIR EN TIKTOK";
+
+            return;
+
+        }
+
+        // Compartir imagen promocional
+        if (
+            navigator.share &&
+            navigator.canShare &&
+            navigator.canShare({
+                files: [archivoTikTokBeinTiSiete]
+            })
+        ) {
+
+            await navigator.share({
+                files: [archivoTikTokBeinTiSiete]
+            });
+
+        } else {
+
+            const url = URL.createObjectURL(
+                archivoTikTokBeinTiSiete
+            );
+
+            const enlace = document.createElement("a");
+
+            enlace.href = url;
+            enlace.download = "BeinTiSiete-TikTok.jpg";
+
+            document.body.appendChild(enlace);
+            enlace.click();
+            enlace.remove();
+
+            setTimeout(() => {
+                URL.revokeObjectURL(url);
+            }, 30000);
+
+            window.open(
+                "https://www.tiktok.com/upload",
+                "_blank",
+                "noopener,noreferrer"
+            );
+
+        }
+
+        // Recordar edición completada
+        localStorage.setItem(
+            CLAVE_BEINTISIETE_OBLIGATORIO,
+            "si"
+        );
+
+        // Cerrar ventana de TikTok
+        modalTikTokBeinTiSieteObligatorio
+            .classList.add("oculta");
+
+        modalTikTokBeinTiSieteObligatorio
+            .setAttribute("aria-hidden", "true");
+
+        // Cerrar editor obligatorio
+        editorBeinTiSieteObligatorio
+            .classList.add("oculta");
+
+        // Mostrar formulario de registro
+        modalAccesoArmy.classList.remove("oculta");
+
+        window.scrollTo(0, 0);
+
+    } catch (error) {
+
+        if (error.name === "AbortError") {
+
+            mensaje.textContent =
+                "Comparte tu edición para continuar.";
+
+        } else {
+
+            console.error(error);
+
+            mensaje.textContent =
+                "No se pudo completar. Inténtalo nuevamente.";
+
+        }
+
+    } finally {
+
+        boton.disabled = false;
+
+    }
+
+});
