@@ -514,16 +514,9 @@ btnDescargarBeinTiSieteObligatorio
 
 async function crearTikTokBeinTiSieteObligatorio() {
 
-    const imagen = new Image();
-
-    await new Promise((resolve, reject) => {
-
-        imagen.onload = resolve;
-        imagen.onerror = reject;
-        imagen.src = "./BeinTiSiete.jpg";
-
-    });
-
+   const imagen = document.getElementById(
+    "canvasBeinTiSieteObligatorio"
+);
     const canvas = document.createElement("canvas");
 
     canvas.width = 960;
