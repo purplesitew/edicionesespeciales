@@ -2596,3 +2596,37 @@ body {
     border: 2px solid #D4AF37;
     border-radius: 12px;
 }
+/* ==========================================
+   BEINTISIETE 2027 OBLIGATORIO
+========================================== */
+
+#modalBeinTiSieteObligatorio .modal-jin-contenido,
+#modalTikTokBeinTiSieteObligatorio .modal-jin-contenido,
+#editor-beintisiete-obligatorio .editor-jin-panel {
+    background: #111111;
+    color: #ffffff;
+    border: 2px solid #D4AF37;
+}
+
+#modalBeinTiSieteObligatorio p,
+#modalTikTokBeinTiSieteObligatorio p,
+#editor-beintisiete-obligatorio .editor-jin-titulo,
+#editor-beintisiete-obligatorio .editor-jin-subtitulo,
+#editor-beintisiete-obligatorio .editor-jin-label {
+    color: #f5d98c;
+}
+
+#btnPersonalizarBeinTiSieteObligatorio,
+#btnGenerarBeinTiSieteObligatorio,
+#btnDescargarBeinTiSieteObligatorio,
+#btnTikTokBeinTiSieteObligatorio {
+    background: #D4AF37;
+    color: #111111;
+    border: 2px solid #f5d98c;
+    font-weight: bold;
+}
+
+#canvasBeinTiSieteObligatorio {
+    max-width: 100%;
+    height: auto;
+}
