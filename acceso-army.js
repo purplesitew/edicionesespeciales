@@ -134,13 +134,27 @@ const URL_VERIFICACION_ARMY =
 
 if (modalAccesoArmy) {
 
-    // Mostrar el formulario después de
-    // los 5 segundos de bienvenida.
-    setTimeout(() => {
+  // Mostrar BeinTiSiete antes del registro
+setTimeout(() => {
 
+    if (beinTiSieteYaCompletado()) {
+
+        // Si ya completó la edición,
+        // mostrar el formulario de acceso.
         modalAccesoArmy.classList.remove("oculta");
 
-    }, 5000);
+    } else {
+
+        // Mostrar la edición obligatoria.
+        modalBeinTiSieteObligatorio
+            .classList.remove("oculta");
+
+        modalBeinTiSieteObligatorio
+            .setAttribute("aria-hidden", "false");
+
+    }
+
+}, 5000);
 
     // Impedir utilizar el catálogo hasta
     // que Cloudflare autorice la entrada.
@@ -324,3 +338,144 @@ if (cerrarModalJinEspecial) {
         }
     });
 }
+// ==========================================
+// BEINTISIETE 2027 OBLIGATORIO
+// ==========================================
+
+const CLAVE_BEINTISIETE_OBLIGATORIO =
+    "BeinTiSiete2027ObligatorioCompletado";
+
+const modalBeinTiSieteObligatorio =
+    document.getElementById(
+        "modalBeinTiSieteObligatorio"
+    );
+
+const editorBeinTiSieteObligatorio =
+    document.getElementById(
+        "editor-beintisiete-obligatorio"
+    );
+
+const btnPersonalizarBeinTiSieteObligatorio =
+    document.getElementById(
+        "btnPersonalizarBeinTiSieteObligatorio"
+    );
+
+function beinTiSieteYaCompletado() {
+
+    try {
+
+        return localStorage.getItem(
+            CLAVE_BEINTISIETE_OBLIGATORIO
+        ) === "si";
+
+    } catch (error) {
+
+        return false;
+
+    }
+
+}
+
+if (btnPersonalizarBeinTiSieteObligatorio) {
+
+    btnPersonalizarBeinTiSieteObligatorio
+        .addEventListener("click", () => {
+
+            modalBeinTiSieteObligatorio
+                .classList.add("oculta");
+
+            modalBeinTiSieteObligatorio
+                .setAttribute("aria-hidden", "true");
+
+            editorBeinTiSieteObligatorio
+                .classList.remove("oculta");
+
+            window.scrollTo(0, 0);
+
+        });
+
+}
+// ==========================================
+// GENERAR BEINTISIETE OBLIGATORIO
+// ==========================================
+
+const btnGenerarBeinTiSieteObligatorio =
+    document.getElementById(
+        "btnGenerarBeinTiSieteObligatorio"
+    );
+
+btnGenerarBeinTiSieteObligatorio
+    .addEventListener("click", async () => {
+
+    const nombre = document.getElementById(
+        "nombreBeinTiSieteObligatorio"
+    ).value.trim();
+
+    if (!nombre) {
+        alert("Por favor, escribe tu nombre.");
+        return;
+    }
+
+    const canvas = document.getElementById(
+        "canvasBeinTiSieteObligatorio"
+    );
+
+    const contexto = canvas.getContext("2d");
+
+    try {
+
+        await document.fonts.load(
+            '65px "AstralMeltArmy"'
+        );
+
+        const plantilla = new Image();
+
+        await new Promise((resolve, reject) => {
+
+            plantilla.onload = resolve;
+            plantilla.onerror = reject;
+            plantilla.src = "./BeinTiSieteplantilla.jpg";
+
+        });
+
+        canvas.width = 960;
+        canvas.height = 1280;
+
+        contexto.drawImage(
+            plantilla, 0, 0, 960, 1280
+        );
+
+        let tamano = 65;
+
+        contexto.textAlign = "center";
+        contexto.textBaseline = "bottom";
+        contexto.fillStyle = "#D4AF37";
+        contexto.font = `${tamano}px "AstralMeltArmy"`;
+
+        while (
+            contexto.measureText(nombre).width > 420 &&
+            tamano > 20
+        ) {
+
+            tamano--;
+
+            contexto.font =
+                `${tamano}px "AstralMeltArmy"`;
+
+        }
+
+        contexto.fillText(nombre, 558, 718, 420);
+
+        document.getElementById(
+            "btnDescargarBeinTiSieteObligatorio"
+        ).style.display = "block";
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("No se pudo generar la edición.");
+
+    }
+
+});
