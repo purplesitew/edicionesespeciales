@@ -2654,3 +2654,8 @@ body {
 #modalTikTokBeinTiSieteObligatorio {
     z-index: 10001;
 }
+/* OCULTAR CATÁLOGO HASTA AUTORIZAR EL ACCESO */
+
+#aplicacion[inert] {
+    display: none !important;
+}
