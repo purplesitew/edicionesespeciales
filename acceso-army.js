@@ -533,18 +533,23 @@ async function crearTikTokBeinTiSieteObligatorio() {
 
     ctx.drawImage(imagen, 0, 0, 960, 1280);
 
-    // Franja promocional morada
-    ctx.fillStyle = "#800080";
-    ctx.fillRect(0, 490, 960, 300);
+   // Franja promocional compacta
+ctx.fillStyle = "rgba(65, 10, 85, 0.88)";
+ctx.beginPath();
+ctx.roundRect(160, 550, 640, 145, 20);
+ctx.fill();
 
-    // Texto promocional
-    ctx.fillStyle = "#FFFFFF";
-    ctx.textAlign = "center";
-    ctx.font = "bold 52px Arial";
+// Texto promocional
+ctx.fillStyle = "#FFFFFF";
+ctx.textAlign = "center";
+ctx.font = "bold 40px Arial";
 
-    ctx.fillText("QUÉ FÁCIL TENER", 480, 570);
-    ctx.fillText("LAS EDICIONES", 480, 650);
-    ctx.fillText("ESPECIALES 💜", 480, 730);
+ctx.fillText("Ahora Veitisiete se escribe", 480, 605);
+
+ctx.fillStyle = "#F5D98C";
+ctx.font = "bold 48px Arial";
+
+ctx.fillText("con B de BTS", 480, 665);
 
     const blob = await new Promise(resolve => {
 
