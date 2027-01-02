@@ -134,26 +134,9 @@ const URL_VERIFICACION_ARMY =
 
 if (modalAccesoArmy) {
 
-  // Mostrar BeinTiSiete antes del registro
+ // Mostrar directamente el registro
 setTimeout(() => {
-
-    if (beinTiSieteYaCompletado()) {
-
-        // Si ya completó la edición,
-        // mostrar el formulario de acceso.
-        modalAccesoArmy.classList.remove("oculta");
-
-    } else {
-
-        // Mostrar la edición obligatoria.
-        modalBeinTiSieteObligatorio
-            .classList.remove("oculta");
-
-        modalBeinTiSieteObligatorio
-            .setAttribute("aria-hidden", "false");
-
-    }
-
+    modalAccesoArmy.classList.remove("oculta");
 }, 5000);
 
     // Impedir utilizar el catálogo hasta
